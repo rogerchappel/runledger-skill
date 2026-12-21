@@ -26,7 +26,7 @@ test("rejects unsupported output formats", () => {
   assert.equal(result.stdout, "");
 });
 
-for (const option of ["--out", "--format", "--require", "--config"]) {
+for (const option of ["--out", "--format", "--require", "--fail-on", "--config"]) {
   test(`rejects a missing value for ${option}`, () => {
     const result = run("summarize", "examples/clean-runs.jsonl", option);
     assert.equal(result.status, 1);
