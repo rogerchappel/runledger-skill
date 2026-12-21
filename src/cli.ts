@@ -47,7 +47,7 @@ function parseArgs(argv: string[]): Args {
       args.format = format;
     }
     else if (arg === "--require") args.require.push(optionValue(arg, index++));
-    else if (arg === "--fail-on") args.failOn = parseSeverity(rest[++index]);
+    else if (arg === "--fail-on") args.failOn = parseSeverity(optionValue(arg, index++));
     else if (arg === "--config") args.config = optionValue(arg, index++);
     else throw new Error(`Unknown argument: ${arg}`);
   }
